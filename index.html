@@ -488,9 +488,9 @@ function addFood(n,k,p){const d=day(TK);d.foods.push({n:String(n).slice(0,80),k:
   S.recent=[{n:String(n).slice(0,80),k:Math.round(+k||0),p:Math.round(+p||0)},...S.recent.filter(r=>r.n!==n)].slice(0,12);save();renderFood();renderToday();toast("Added "+n)}
 async function offSearch(){const q=$("q").value.trim();if(q.length<2){toast("Type what you're looking for first");return}
   $("q-status").textContent="Searching…";
-  try{const u="https://world.openfoodfacts.org/cgi/search.pl?search_terms="+encodeURIComponent(q)+"&search_simple=1&action=process&json=1&page_size=15&fields=product_name,brands,nutriments,serving_quantity";
+  try{const u="https://search.openfoodfacts.org/search?q="+encodeURIComponent(q)+"&page_size=15&fields=product_name,brands,nutriments,serving_quantity";
     const r=await fetch(u);const j=await r.json();
-    offRes=(j.products||[]).filter(p=>p.product_name&&p.nutriments&&p.nutriments["energy-kcal_100g"]!=null).slice(0,10).map(p=>({n:String(p.product_name)+(p.brands?" ("+String(p.brands).split(",")[0]+")":""),k100:+p.nutriments["energy-kcal_100g"]||0,p100:+(p.nutriments.proteins_100g||0),g:Math.round(+p.serving_quantity)||100}));
+    offRes=(j.hits||j.products||[]).filter(p=>p.product_name&&p.nutriments&&p.nutriments["energy-kcal_100g"]!=null).slice(0,10).map(p=>({n:String(p.product_name)+(p.brands?" ("+(Array.isArray(p.brands)?p.brands[0]:String(p.brands).split(",")[0])+")":""),k100:+p.nutriments["energy-kcal_100g"]||0,p100:+(p.nutriments.proteins_100g||0),g:Math.round(+p.serving_quantity)||100}));
     $("q-status").textContent=offRes.length?"From Open Food Facts":"Nothing found online";}
   catch(e){offRes=[];$("q-status").textContent="Online search needs internet"}
   renderSearch()}
