@@ -27,6 +27,20 @@ Different times? Change them in Setup and tap **use my times**, or simply move t
 
 Tip: if reminders don't pop up, check iPhone Settings → Calendar → *Default Alert Times* / Notifications → Calendar.
 
+## 4. Calories, workouts and Oura
+
+- **Setup → About you**: enter age, height, weight and activity. Bloom calculates a gentle target
+  (max 400 kcal below daily needs, never below a safe floor; no deficit on flare days).
+- **Food** tab: ticked plan meals count automatically; add anything else by search, online search
+  (Open Food Facts) or quick add.
+- **Move** tab: a beginner workout coach. Pick Home / Bands & dumbbells / Gym each day. It eases off
+  automatically on high-pain, flare or low-readiness days and builds up week by week.
+- **Oura** (optional, one-time): on a computer, sign in at https://cloud.ouraring.com/oauth/applications
+  with her Oura account → create an application → Redirect URI `https://neermsc.github.io/bloom/`
+  → scopes **daily** and **personal** → copy the Client ID into Bloom → Setup → Oura → **Connect Oura**.
+  Reconnect about once a month. Needs an active Oura membership. Without Oura she can type her
+  readiness and sleep scores on the Today screen.
+
 ## Updating the app later
 
 When you get a new version from Claude, replace the files in this folder, then in GitHub Desktop:
